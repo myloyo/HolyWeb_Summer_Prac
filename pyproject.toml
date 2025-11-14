@@ -1,0 +1,102 @@
+[project]
+name = "clinic"
+version = "0.0.0"
+description = "idk what to write here"
+authors = [
+    {name = "Anastasiia"}
+]
+license = {text = "kfhdkjdfhkghd"}
+readme = "README.md"
+requires-python = ">=3.10,<4.0"
+dependencies = [
+    "django (>=5.2.4,<6.0.0)",
+    "djangorestframework (>=3.16.0,<4.0.0)",
+    "djangorestframework-simplejwt (>=5.5.1,<6.0.0)",
+    "django-filter (>=25.1,<26.0)",
+    "drf-yasg (>=1.21.7,<2.0.0)",
+    "django-crontab (>=0.7.1,<0.8.0)",
+    "celery (>=5.5.3,<6.0.0)",
+    "pytest-mock (>=3.14.1,<4.0.0)",
+    "pytest-celery (>=1.2.1,<2.0.0)",
+    "redis (>=6.4.0,<7.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.1"
+pytest-django = "^4.11.1"
+ruff = "^0.12.7"
+coverage = "^7.10.2"
+pytest-cov = "^6.2.1"
+
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"  # или py310, если у тебя другая версия Python
+exclude = ["migrations", "__pycache__"]
+
+# Включаем ruff-плагины (rule sets)
+select = [
+    "E",  # pycodestyle
+    "F",  # pyflakes
+    "I",  # isort (сортировка импортов)
+    "DJ", # ruff-django (опционально)
+]
+
+# Исключаем некоторые специфические проверки, если нужно
+ignore = [
+    "E501", # Line too long (121 > 120)
+    "DJ001", # Avoid using `null=True` on string-based fields such as `CharField`
+    "F403", # undefined-local-with-import-star
+]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+
+[tool.coverage.run]
+branch = true
+omit = [
+    "*/__init__.py",
+    # Базовые Django файлы
+    "clinic_project/wsgi.py",
+    "clinic_project/asgi.py",
+    "manage.py",
+
+    # Админка Django
+    "*/admin.py",
+
+    # Кастомная swagger документация
+    "*/swagger_docs.py",
+    "*/swagger_docs/*",
+    # Тесты
+    "tests/*",
+    "*/tests.py",
+
+    # Миграции
+    "*/migrations/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+threshold = 80
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "def __str__",
+    "if 0:",
+    "raise AssertionError",
+    "pass",
+    "__del__"
+]
+
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "clinic_project.settings"
+python_files = "tests.py test_*.py *_tests.py"
+addopts = "-v"
